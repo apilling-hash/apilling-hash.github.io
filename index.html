@@ -1,278 +1,300 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Axel Pilling</title>
+<meta name="claude:search" content="Personal portfolio site of Axel Pilling, a chemical engineering student at the University of Arizona. A long scrolling page on a deep blue background where one swarm of glowing particles spells his name, then re-forms as an object for each job as you scroll. Near the top is a working verifier: drag a scale factor and watch simulated heat capacities for real molecules pass or fail against published data. Lists research, internship, startup and shop-floor work with contact links.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<title>Axel Pilling</title>
-<meta name="description" content="Chemical engineering student at the University of Arizona and co-founder of Simple Industry.">
+<meta name="description" content="Axel Pilling. Chemical engineering student at the University of Arizona. I build verifiers for engineering work: simulation, control systems, software and steel.">
 <meta property="og:title" content="Axel Pilling">
-<meta property="og:description" content="Chemical engineering student at the University of Arizona and co-founder of Simple Industry.">
+<meta property="og:description" content="Chemical engineering student. I build verifiers for engineering work.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/axel-portrait.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&amp;display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js-motion')</script>
 <style>
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: #0f1219; color: #eceef2; font-family: "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-a:hover { color: var(--accent, #e3a65b); }
-::selection { background: rgba(143,179,255,0.35); }
+/* Layout idea: one swarm of particles carries the page. It spells the name, then becomes the object each section is about.
+   Layout-fluid blue, scribed steel type, weld-spark amber for anything that needs pointing at. One variable face (Archivo);
+   headings squash wider and shorter as they reach reading height. */
+@font-face{font-family:"Archivo";src:url("assets/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--blue:#17307F;--mid:#122769;--deep:#0D1C52;--steel:#E9EDF2;--dim:#AEBBDB;--spark:#FFB238;--rule:rgba(233,237,242,.2);
+  --font:"Archivo","Arial Narrow",Arial,sans-serif;--gut:clamp(18px,4.5vw,64px);color-scheme:dark}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mid);color:var(--steel);font-family:var(--font);font-size:clamp(17px,.4vw + 15px,20px);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--spark)}
+a:focus-visible{outline:2px solid var(--spark);outline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+::selection{background:var(--spark);color:#0F1B45}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;display:none}
+.js-motion:not(.no-gl) #gl{display:block}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</helmet>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-<div style="--bg:{{ p.bg }}; --ink:{{ p.ink }}; --soft:{{ p.soft }}; --muted:{{ p.muted }}; --rule:{{ p.rule }}; --line:{{ p.line }}; --accent:{{ p.accent }}; --deep:{{ p.deep }}; --deep-ink:{{ p.deepInk }}; --deep-muted:{{ p.deepMuted }}; --deep-accent:{{ p.deepAccent }}; --deep-line:{{ p.deepLine }}; --shadow:{{ p.shadow }}; background:var(--bg, #0f1219); color:var(--ink, #eceef2); font-family:'Instrument Sans', system-ui, sans-serif; font-size:clamp(19px, 0.55vw + 14px, 21px); line-height:1.55; transition:background-color .6s, color .6s;">
+<style>
+.nav{position:fixed;top:14px;right:var(--gut);z-index:30;display:flex;gap:clamp(14px,2.4vw,28px);padding:8px 16px;background:var(--deep);border:1px solid var(--rule);border-radius:999px;font-size:15px}
+.nav a{text-decoration:none}
+.nav{transition:transform .25s}
+.nav.away:not(:focus-within){transform:translateY(-80px)}
+</style>
+<nav class="nav" id="nav" aria-label="Sections">
+  <a href="#work">Work</a>
+  <a href="assets/Axel-Pilling-Resume.pdf">Résumé</a>
+  <a href="#contact">Contact</a>
+</nav>
 
-  <header style="position:fixed; top:0; left:0; right:0; z-index:20; display:flex; justify-content:flex-end; align-items:center; gap:24px; padding:18px clamp(20px, 5vw, 72px); pointer-events:none;">
-    <nav style="display:flex; gap:clamp(18px, 3vw, 36px); font-size:17px; pointer-events:auto; padding:8px 16px; border-radius:999px; background:var(--bg, #10141b); box-shadow:0 0 0 1px var(--rule, #262c36);">
-      <a href="#simple-industry" style="color:var(--ink); text-decoration:none; transition:color .3s;" style-hover="color:var(--accent);">Work</a>
-      <a href="assets/Axel-Pilling-Resume.pdf" download="Axel-Pilling-Resume.pdf" target="_blank" rel="noopener" style="color:var(--ink); text-decoration:none; transition:color .3s;" style-hover="color:var(--accent);">Résumé</a>
-      <a href="#contact" style="color:var(--ink); text-decoration:none; transition:color .3s;" style-hover="color:var(--accent);">Contact</a>
-    </nav>
-  </header>
+<main>
 
-  <section id="top" data-screen-label="Intro">
-    <div id="hero-wrap" style="position:relative; height:{{ heroH }};">
-      <div style="position:sticky; top:0; height:100svh; min-height:560px; overflow:hidden;">
-        <canvas id="hero-canvas" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;"></canvas>
-        <div style="position:relative; height:100%; box-sizing:border-box; padding:clamp(96px, 14vh, 150px) clamp(20px, 5vw, 72px) clamp(28px, 6vh, 64px); display:flex; flex-direction:column; justify-content:space-between; pointer-events:none;">
-          <h1 data-lines="" style="margin:0; font-family:'Newsreader', Georgia, serif; font-weight:300; font-size:clamp(76px, 13vw, 210px); line-height:0.88; letter-spacing:-0.035em;">
-            <span data-line="" style="display:block; overflow:hidden; padding:0.12em 0.12em 0.08em; margin:-0.12em -0.12em -0.08em;"><span>Axel</span></span>
-            <span data-line="" style="display:block; overflow:hidden; padding:0.12em 0.12em 0.08em; margin:-0.12em -0.12em -0.08em;"><span>Pilling</span></span>
-          </h1>
-          <div data-reveal="" data-delay="250" style="max-width:31em; pointer-events:auto;">
-            <p style="margin:0 0 24px; font-size:clamp(19px, 0.7vw + 14px, 23px); line-height:1.5; text-wrap:pretty;">I’m a chemical engineering student at the University of Arizona and the co-founder and product lead of Simple Industry. I’m interested in product management, AI, startups, and nuclear and other energy.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:12px 32px; font-size:18px;">
-              <a href="assets/Axel-Pilling-Resume.pdf" download="Axel-Pilling-Resume.pdf" target="_blank" rel="noopener" style="color:var(--ink); text-decoration:none; background-image:linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--line),var(--line)); background-size:0% 1px,100% 1px; background-position:0 100%,0 100%; background-repeat:no-repeat; padding-bottom:3px; transition:background-size .6s cubic-bezier(.2,.7,.2,1), color .3s;" style-hover="color:var(--accent); background-size:100% 1px,100% 1px;">Download résumé (PDF)</a>
-              <a href="mailto:axelpilling@gmail.com" style="color:var(--ink); text-decoration:none; background-image:linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--line),var(--line)); background-size:0% 1px,100% 1px; background-position:0 100%,0 100%; background-repeat:no-repeat; padding-bottom:3px; transition:background-size .6s cubic-bezier(.2,.7,.2,1), color .3s;" style-hover="color:var(--accent); background-size:100% 1px,100% 1px;">axelpilling@gmail.com</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<style>
+.hero{box-sizing:border-box;min-height:94svh;padding:78px var(--gut) clamp(26px,6vh,60px);display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(20px,3.6vh,34px);background:radial-gradient(120% 90% at 78% 0%,#2446B4 0%,var(--blue) 48%,var(--mid) 100%)}
+.name{margin:0;font-weight:800;text-transform:uppercase;white-space:nowrap}
+.name.lens{-webkit-mask-image:radial-gradient(circle var(--hr) at var(--hx) var(--hy),transparent 0 30%,#000 100%);mask-image:radial-gradient(circle var(--hr) at var(--hx) var(--hy),transparent 0 30%,#000 100%)}
+.name span{display:block;width:max-content;line-height:.74;font-size:24vw;font-stretch:62%}
+.name span+span{margin-top:.03em}
+.js-motion:not(.no-gl) .name{opacity:0}
+.hero-intro{margin:0;max-width:37em;font-size:1.08em;text-wrap:pretty}
+</style>
+<section class="hero" id="top">
+  <h1 class="name" data-fit><span data-line>Axel</span> <span data-line>Pilling</span></h1>
+  <p class="hero-intro">Chemical engineering student at the University of Arizona. I build verifiers for engineering work: simulations scored against reference data, control loops audited by rule, and factory software that AI agents ship behind 4,000 tests.</p>
+</section>
 
-    <div style="max-width:1320px; margin:0 auto; padding:clamp(56px, 10vh, 120px) clamp(20px, 5vw, 72px) clamp(80px, 14vh, 160px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:clamp(40px, 6vw, 96px); align-items:end;">
-      <div data-reveal="" style="width:100%; max-width:440px; aspect-ratio:4 / 5; overflow:hidden; border-radius:4px;">
-        <img src="assets/axel-portrait.jpg" alt="Axel Pilling" style="width:100%; height:100%; object-fit:cover; object-position:50% 38%; display:block;">
-      </div>
-      <div data-reveal="" data-delay="120" style="max-width:34em;">
-        <div style="font-size:15px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:20px;">Education</div>
-        <p style="margin:0 0 14px; font-family:'Newsreader', Georgia, serif; font-size:clamp(26px, 2.4vw, 34px); line-height:1.25; letter-spacing:-0.01em; text-wrap:pretty;">B.S. in Chemical Engineering with a minor in Mathematics, University of Arizona, Franke Honors.</p>
-        <p style="margin:0; color:var(--soft); text-wrap:pretty;">Graduating May 2028 on an accelerated three-year track. 4.0 GPA. National Merit Finalist.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="simple-industry" data-screen-label="Simple Industry">
-    <div style="max-width:1320px; margin:0 auto; padding:0 clamp(20px, 5vw, 72px);">
-      <div data-rule="" style="height:1px; background:var(--rule);"></div>
-    </div>
-    <div style="max-width:1320px; margin:0 auto; padding:clamp(80px, 14vh, 160px) clamp(20px, 5vw, 72px) 0;">
-      <h2 data-lines="" style="margin:0 0 20px; font-family:'Newsreader', Georgia, serif; font-weight:300; font-size:clamp(52px, 8vw, 124px); line-height:0.95; letter-spacing:-0.03em;">
-        <span data-line="" style="display:block; overflow:hidden; padding:0.12em 0.12em 0.08em; margin:-0.12em -0.12em -0.08em;"><span>Simple Industry</span></span>
-      </h2>
-      <div data-reveal="" style="font-size:17px; color:var(--muted); margin-bottom:clamp(36px, 5vw, 56px);">Co-founder and product lead</div>
-      <p data-reveal="" style="margin:0; max-width:23em; font-family:'Newsreader', Georgia, serif; font-size:clamp(26px, 2.5vw, 36px); line-height:1.28; letter-spacing:-0.01em; text-wrap:pretty;">Simple Industry makes operations software for manufacturers. We have pilot customers and no revenue yet.</p>
-    </div>
-
-    <sc-if value="{{ motion }}" hint-placeholder-val="{{ true }}">
-      <div id="si-wrap" style="position:relative; height:330vh; margin-top:clamp(24px, 4vh, 48px);">
-        <div style="position:sticky; top:0; height:100svh; display:flex; align-items:center; justify-content:center; overflow:hidden;">
-          <div style="position:relative; width:min(1240px, 92vw, calc((100svh - 150px) * 1.593)); aspect-ratio:2047 / 1285; margin-top:40px;">
-            <div id="si-shadow" aria-hidden="true" style="position:absolute; left:6%; right:6%; top:10%; bottom:-2%; background:var(--shadow); filter:blur(48px); opacity:0.6; border-radius:24px; transform:perspective(1800px) translate3d(0,17vh,0) rotateX(26deg) rotateZ(-5deg) scale(0.47); will-change:transform, opacity;"></div>
-            <div id="si-frame" style="position:absolute; inset:0; border-radius:10px; overflow:hidden; background:#ffffff; box-shadow:0 0 0 1px rgba(0,0,0,0.08); transform:perspective(1800px) translate3d(0,7vh,0) rotateX(26deg) rotateZ(-5deg) scale(0.5); transform-origin:50% 50%; will-change:transform; backface-visibility:hidden;">
-              <div id="si-zoom" style="position:absolute; inset:0; transform-origin:0% 30%; will-change:transform;">
-                <img src="assets/simple-industry-orders.png" alt="Simple Industry orders screen, listing open orders with due dates and status" style="width:100%; height:100%; display:block; object-fit:cover;">
-              </div>
-              <div id="si-note" style="position:absolute; top:0; right:0; bottom:0; width:48%; box-sizing:border-box; padding:clamp(16px, 4vw, 56px); display:flex; align-items:center; background:var(--bg); color:var(--ink); opacity:0; will-change:transform, opacity;">
-                <p style="margin:0; font-family:'Newsreader', Georgia, serif; font-size:clamp(16px, 2.3vw, 34px); line-height:1.25; letter-spacing:-0.01em; text-wrap:pretty;">About 25 modules, including production, inventory, purchasing, BOMs and traceability.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </sc-if>
-    <sc-if value="{{ still }}" hint-placeholder-val="{{ false }}">
-      <div style="max-width:1320px; margin:0 auto; padding:clamp(48px, 8vh, 96px) clamp(20px, 5vw, 72px) 0;">
-        <img src="assets/simple-industry-orders.png" alt="Simple Industry orders screen, listing open orders with due dates and status" style="width:100%; display:block; border-radius:10px; box-shadow:0 30px 60px -30px var(--shadow);">
-        <p style="margin:24px 0 0; color:var(--soft);">About 25 modules, including production, inventory, purchasing, BOMs and traceability.</p>
-      </div>
-    </sc-if>
-
-    <div style="max-width:1320px; margin:0 auto; padding:clamp(56px, 9vh, 112px) clamp(20px, 5vw, 72px) clamp(96px, 16vh, 180px);">
-      <div data-reveal="" style="font-size:15px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;">What I do</div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:0 clamp(32px, 5vw, 80px);">
-        <div style="padding-top:20px;"><div data-rule="" style="height:1px; background:var(--rule);"></div><p data-reveal="" style="margin:0; padding:20px 0 26px; text-wrap:pretty;">Visit shops and talk with the people on the floor to learn how work actually moves through them.</p></div>
-        <div style="padding-top:20px;"><div data-rule="" data-delay="80" style="height:1px; background:var(--rule);"></div><p data-reveal="" data-delay="80" style="margin:0; padding:20px 0 26px; text-wrap:pretty;">Write the requirements and make the product decisions about what gets built and when.</p></div>
-        <div style="padding-top:20px;"><div data-rule="" style="height:1px; background:var(--rule);"></div><p data-reveal="" style="margin:0; padding:20px 0 26px; text-wrap:pretty;">Build the software, with AI as a core part of how I develop it.</p></div>
-        <div style="padding-top:20px;"><div data-rule="" data-delay="80" style="height:1px; background:var(--rule);"></div><p data-reveal="" data-delay="80" style="margin:0; padding:20px 0 26px; text-wrap:pretty;">Onboard pilot customers and adapt each workflow around the operators who use it.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="research" data-screen-label="Research">
-    <div style="max-width:1320px; margin:0 auto; padding:0 clamp(20px, 5vw, 72px);">
-      <div data-rule="" style="height:1px; background:var(--rule);"></div>
-    </div>
-    <div style="max-width:1320px; margin:0 auto; padding:clamp(80px, 14vh, 160px) clamp(20px, 5vw, 72px) clamp(24px, 4vh, 48px);">
-      <h2 data-lines="" style="margin:0 0 20px; font-family:'Newsreader', Georgia, serif; font-weight:300; font-size:clamp(52px, 8vw, 124px); line-height:0.95; letter-spacing:-0.03em;">
-        <span data-line="" style="display:block; overflow:hidden; padding:0.12em 0.12em 0.08em; margin:-0.12em -0.12em -0.08em;"><span>Research</span></span>
-      </h2>
-      <div data-reveal="" style="font-size:17px; color:var(--muted); margin-bottom:clamp(36px, 5vw, 56px); text-wrap:pretty;">Undergraduate researcher, Prof. Paul Blowers’ computational chemistry group, University of Arizona. Since September 2025.</div>
-      <p data-reveal="" style="margin:0; max-width:23em; font-family:'Newsreader', Georgia, serif; font-size:clamp(26px, 2.5vw, 36px); line-height:1.28; letter-spacing:-0.01em; text-wrap:pretty;">I built a web-based tool that runs the group’s calculation workflow from start to finish. Three research groups now use it, and I’m using it in two studies that are still in progress.</p>
-    </div>
-
-    <sc-if value="{{ motion }}" hint-placeholder-val="{{ true }}">
-      <div id="rs-wrap" style="position:relative; height:540vh;">
-        <div style="position:sticky; top:0; height:100svh; box-sizing:border-box; padding:76px clamp(20px, 5vw, 72px) 20px; overflow:hidden;">
-          <div style="max-width:1320px; height:100%; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 400px), 1fr)); align-content:center; align-items:center; gap:clamp(8px, 3vw, 64px);">
-            <div style="position:relative; height:clamp(200px, 30svh, 380px); min-height:0;" data-canvas-box="">
-              <div style="position:absolute; inset:0; height:auto;">
-                <canvas id="rs-canvas" aria-label="Rotatable 3D model of a cyclic siloxane ring" style="position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:pan-y;"></canvas>
-              </div>
-              <div style="position:absolute; left:0; bottom:0; display:flex; flex-wrap:wrap; gap:4px 14px; font-size:15px; color:var(--muted);">
-                <a id="rs-tag" href="https://pubchem.ncbi.nlm.nih.gov/compound/10914" target="_blank" rel="noopener" style="color:var(--muted); text-decoration:none; transition:color .3s;" style-hover="color:var(--accent);">D3 · Hexamethylcyclotrisiloxane</a>
-                <span aria-hidden="true">Drag to rotate</span>
-              </div>
-            </div>
-            <ol style="list-style:none; margin:0; padding:0;">
-              <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
-                <li style="border-top:1px solid var(--rule);">
-                  <button data-step="{{ $index }}" style="font:inherit; color:var(--muted); background:none; border:0; padding:8px 0; width:100%; min-height:44px; display:flex; align-items:baseline; gap:16px; text-align:left; cursor:pointer; transition:color .5s;">
-                    <span data-num="" style="font-size:15px; min-width:24px; font-variant-numeric:tabular-nums; transition:color .5s;">{{ s.num }}</span>
-                    <span style="font-family:'Newsreader', Georgia, serif; font-size:clamp(21px, 1.9vw, 28px); line-height:1.2; letter-spacing:-0.01em;">{{ s.title }}</span>
-                  </button>
-                  <div data-desc="{{ $index }}" style="display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .7s cubic-bezier(.2,.7,.2,1), opacity .6s cubic-bezier(.2,.7,.2,1);">
-                    <div style="overflow:hidden; min-height:0;">
-                      <p style="margin:0; padding:0 0 16px 40px; font-size:clamp(17px, 0.4vw + 15px, 20px); color:var(--soft); max-width:30em; text-wrap:pretty;">{{ s.text }}</p>
-                    </div>
-                  </div>
-                </li>
-              </sc-for>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </sc-if>
-    <sc-if value="{{ still }}" hint-placeholder-val="{{ false }}">
-      <div style="max-width:1320px; margin:0 auto; padding:clamp(32px, 6vh, 64px) clamp(20px, 5vw, 72px) clamp(80px, 12vh, 140px); display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap:40px clamp(32px, 5vw, 80px); align-items:center;">
-        <img id="rs-still" alt="Ball-and-stick model of dodecamethylcyclohexasiloxane (D6)" style="width:100%; max-width:560px; aspect-ratio:1 / 1; display:block;">
-        <ol style="list-style:none; margin:0; padding:0;">
-          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
-            <li style="border-top:1px solid var(--rule); padding:14px 0 18px; display:flex; gap:16px;">
-              <span style="font-size:15px; min-width:24px; color:var(--accent); padding-top:6px;">{{ s.num }}</span>
-              <div>
-                <div style="font-family:'Newsreader', Georgia, serif; font-size:26px; line-height:1.2; margin-bottom:6px;">{{ s.title }}</div>
-                <p style="margin:0; color:var(--soft); text-wrap:pretty;">{{ s.text }}</p>
-              </div>
-            </li>
-          </sc-for>
-        </ol>
-      </div>
-    </sc-if>
-  </section>
-
-  <section id="experience" data-screen-label="Experience">
-    <div style="max-width:1320px; margin:0 auto; padding:0 clamp(20px, 5vw, 72px);">
-      <div data-rule="" style="height:1px; background:var(--rule);"></div>
-    </div>
-    <div style="max-width:1320px; margin:0 auto; padding:clamp(80px, 14vh, 160px) clamp(20px, 5vw, 72px) clamp(96px, 16vh, 180px);">
-      <h2 data-lines="" style="margin:0 0 clamp(40px, 6vw, 72px); font-family:'Newsreader', Georgia, serif; font-weight:300; font-size:clamp(52px, 8vw, 124px); line-height:0.95; letter-spacing:-0.03em;">
-        <span data-line="" style="display:block; overflow:hidden; padding:0.12em 0.12em 0.08em; margin:-0.12em -0.12em -0.08em;"><span>Experience</span></span>
-      </h2>
-      <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="3">
-        <div>
-          <div data-rule="" style="height:1px; background:var(--rule);"></div>
-          <div data-reveal="" style="display:flex; flex-wrap:wrap; gap:8px clamp(32px, 5vw, 80px); padding:28px 0 40px;">
-            <div style="flex:1 1 220px; color:var(--muted); font-size:17px; padding-top:8px;">{{ j.when }}</div>
-            <div style="flex:3 1 440px; max-width:38em;">
-              <h3 style="margin:0 0 4px; font-family:'Newsreader', Georgia, serif; font-weight:400; font-size:clamp(28px, 2.6vw, 38px); line-height:1.15; letter-spacing:-0.01em;">{{ j.org }}</h3>
-              <div style="font-size:18px; color:var(--soft); margin-bottom:14px;">{{ j.role }}</div>
-              <p style="margin:0; text-wrap:pretty;">{{ j.text }}</p>
-            </div>
-          </div>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
-  <section id="contact" data-screen-label="Contact" style="position:relative; background:var(--deep, #0a0d12); color:var(--deep-ink, #ebe8e1); min-height:100svh; overflow:hidden; transition:background-color .6s;">
-    <div style="max-width:1320px; margin:0 auto; min-height:100svh; box-sizing:border-box; padding:clamp(96px, 16vh, 180px) clamp(20px, 5vw, 72px) 40px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap:clamp(24px, 4vw, 64px); align-items:center;">
-      <div>
-        <h2 data-lines="" style="margin:0 0 clamp(36px, 5vw, 60px); font-family:'Newsreader', Georgia, serif; font-weight:300; font-size:clamp(52px, 8vw, 124px); line-height:0.95; letter-spacing:-0.03em;">
-          <span data-line="" style="display:block; overflow:hidden; padding:0.12em 0.12em 0.08em; margin:-0.12em -0.12em -0.08em;"><span>Contact</span></span>
-        </h2>
-        <div data-reveal="" style="margin-bottom:clamp(36px, 5vw, 56px);">
-          <a href="mailto:axelpilling@gmail.com" style="font-family:'Newsreader', Georgia, serif; font-size:clamp(30px, 4vw, 56px); line-height:1.1; letter-spacing:-0.02em; color:var(--deep-ink); text-decoration:none; overflow-wrap:anywhere; background-image:linear-gradient(var(--deep-accent),var(--deep-accent)),linear-gradient(var(--deep-line),var(--deep-line)); background-size:0% 1px,100% 1px; background-position:0 100%,0 100%; background-repeat:no-repeat; padding-bottom:6px; transition:background-size .7s cubic-bezier(.2,.7,.2,1), color .3s;" style-hover="color:var(--deep-accent); background-size:100% 1px,100% 1px;">axelpilling@gmail.com</a>
-        </div>
-        <div data-reveal="" data-delay="100" style="display:flex; flex-wrap:wrap; gap:16px 40px; font-size:20px;">
-          <a href="https://www.linkedin.com/in/axel-pilling" target="_blank" rel="noopener" style="color:var(--deep-ink); text-decoration:none; background-image:linear-gradient(var(--deep-accent),var(--deep-accent)),linear-gradient(var(--deep-line),var(--deep-line)); background-size:0% 1px,100% 1px; background-position:0 100%,0 100%; background-repeat:no-repeat; padding-bottom:3px; transition:background-size .6s cubic-bezier(.2,.7,.2,1), color .3s;" style-hover="color:var(--deep-accent); background-size:100% 1px,100% 1px;">LinkedIn</a>
-          <a href="assets/Axel-Pilling-Resume.pdf" download="Axel-Pilling-Resume.pdf" target="_blank" rel="noopener" style="color:var(--deep-ink); text-decoration:none; background-image:linear-gradient(var(--deep-accent),var(--deep-accent)),linear-gradient(var(--deep-line),var(--deep-line)); background-size:0% 1px,100% 1px; background-position:0 100%,0 100%; background-repeat:no-repeat; padding-bottom:3px; transition:background-size .6s cubic-bezier(.2,.7,.2,1), color .3s;" style-hover="color:var(--deep-accent); background-size:100% 1px,100% 1px;">Résumé (PDF)</a>
-        </div>
-      </div>
-      <div style="position:relative; height:clamp(300px, 56svh, 640px);">
-        <canvas id="ct-canvas" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;"></canvas>
-      </div>
-    </div>
-  </section>
-</div>
-
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;palette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dusk&quot;,&quot;Night&quot;,&quot;Paper&quot;,&quot;Warm&quot;],&quot;default&quot;:&quot;Dusk&quot;,&quot;tsType&quot;:&quot;'Dusk' | 'Night' | 'Paper' | 'Warm'&quot;},&quot;showHydrogens&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
-class Component extends DCLogic {
-  componentDidMount() {
-    this._alive = true;
-    const url = new URL('./site-v2.js', document.baseURI).href;
-    import(url).then(m => m.init({ palette: this.pal(), showH: this.props.showHydrogens ?? true })).then(api => {
-      if (this._alive) this._api = api; else if (api) api.dispose();
-    }).catch(e => console.warn('site-v2.js failed', e));
-  }
-  componentDidUpdate(prev) {
-    if (!this._api) return;
-    if (prev.palette !== this.props.palette) this._api.setPalette(this.pal());
-    if (prev.showHydrogens !== this.props.showHydrogens) this._api.setShowH(this.props.showHydrogens ?? true);
-  }
-  componentWillUnmount() { this._alive = false; if (this._api) this._api.dispose(); }
-  pal() { return this.props.palette ?? 'Dusk'; }
-  renderVals() {
-    const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const P = {
-      Dusk: { bg: '#0f1219', ink: '#eceef2', soft: '#c4c8d2', muted: '#9198a8', rule: '#242a36', line: '#373f4e', accent: '#8fb3ff', deep: '#090b10', deepInk: '#eceef2', deepMuted: '#9198a8', deepAccent: '#8fb3ff', deepLine: '#2a303c', shadow: '#000000' },
-      Night: { bg: '#10141b', ink: '#ebe8e1', soft: '#c3c6cc', muted: '#9198a3', rule: '#262c36', line: '#3a414d', accent: '#e3a65b', deep: '#0a0d12', deepInk: '#ebe8e1', deepMuted: '#9198a3', deepAccent: '#e3a65b', deepLine: '#2c323c', shadow: '#000000' },
-      Paper: { bg: '#f3f3ef', ink: '#15171c', soft: '#3d4148', muted: '#5c6068', rule: '#dcddd7', line: '#c4c6cf', accent: '#2d55c8', deep: '#15171c', deepInk: '#f3f3ef', deepMuted: '#a3a7ae', deepAccent: '#93aaf2', deepLine: '#3a3e46', shadow: '#1d2433' },
-      Warm: { bg: '#f5f2ec', ink: '#1b1a18', soft: '#4a4640', muted: '#6b655c', rule: '#ddd6ca', line: '#cdc5b7', accent: '#b0503a', deep: '#1b1a18', deepInk: '#f5f2ec', deepMuted: '#a39c91', deepAccent: '#e08a72', deepLine: '#55504a', shadow: '#3b2f25' }
-    };
-    return {
-      p: P[this.pal()] || P.Dusk,
-      motion: !still,
-      still,
-      heroH: still ? '100svh' : '175vh',
-      steps: [
-        { num: '01', title: 'Collect', text: 'Pulls each molecule’s structure and identifiers from PubChem, along with matching reference data from NIST, so every calculation starts from a sourced geometry instead of one drawn by hand.' },
-        { num: '02', title: 'Prepare and submit', text: 'Turns those structures into Gaussian input files and submits the jobs, so running a large batch of molecules takes about the same effort as running one.' },
-        { num: '03', title: 'Parse', text: 'Reads the Gaussian output and extracts what heat-capacity work depends on: the optimized geometry, the energies, and the vibrational frequencies.' },
-        { num: '04', title: 'Deduplicate', text: 'Catches molecules that arrive from more than one source or get run more than once, so each species counts once in the results.' },
-        { num: '05', title: 'Study: cyclic siloxanes', text: 'Larger Si–O rings are more flexible and can take more shapes. For D3 through D8, I run conformer searches to find those shapes, then combine them in an ensemble analysis to calculate heat capacity.' },
-        { num: '06', title: 'Study: one conformer or many', text: 'Engineering heat-capacity calculations often rely on one representative conformer from a Gaussian calculation. This study tests whether that is accurate enough across compounds, and which structural features need fuller conformer treatment.' }
-      ],
-      jobs: [
-        { when: 'May – Aug 2026', org: 'Freeport-McMoRan', role: 'Process Automation Engineering Intern', text: 'Analyzed control loops across 11 sites, built a diagnostic copilot and a Python pipeline for bulk imports, and presented the work to leadership.' },
-        { when: 'Jul – Aug 2025 · São Paulo', org: 'Otmow', role: 'Product Management Intern', text: 'Wrote two PRDs: one for a sales dashboard, and one for a visual that shows lender credibility.' },
-        { when: 'May 2023 – Jun 2025', org: 'Traxda', role: 'Manufacturing Technician, then Shop Foreman', text: 'Started programming robotic welders at 16. As foreman, handled scheduling, directed the crew, and ran training.' }
-      ]
-    };
-  }
+<style>
+.proof{position:relative}
+.thesis{padding:clamp(64px,11vh,130px) var(--gut) clamp(12px,2vh,24px);max-width:1100px}
+.big{margin:0 0 .35em;font-size:clamp(44px,7.6vw,120px);font-weight:750;font-stretch:62%;line-height:.9;letter-spacing:-.01em;text-wrap:balance}
+.lede{margin:0;max-width:33em;text-wrap:pretty}
+.check{margin:-8px 0 20px}
+.check span{color:var(--spark)}
+.proof-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,72px);padding:0 var(--gut)}
+.sculpt{position:sticky;top:0;height:100svh;grid-column:2;grid-row:1}
+.me{position:absolute;left:50%;top:50%;width:var(--pw,0px);height:var(--ph,0px);max-width:none;transform:translate(-50%,-50%);object-fit:cover;border-radius:3px;opacity:0}
+.stations{grid-column:1;grid-row:1;position:relative;z-index:1}
+.station{min-height:118svh;display:flex;flex-direction:column;justify-content:center;padding:8vh 0;box-sizing:border-box;max-width:33em}
+.st-head{display:flex;align-items:flex-end;min-height:var(--h,auto)}
+.station h2{margin:0;font-weight:800;font-stretch:62%;font-size:clamp(52px,8vw,132px);line-height:.8;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.role{margin:14px 0 22px;color:var(--dim)}
+.fact{display:grid;grid-template-columns:minmax(4.6em,auto) minmax(0,1fr);gap:2px 20px;align-items:baseline;padding:13px 0;border-top:1px solid var(--rule)}
+.fact b{font-size:clamp(34px,4vw,58px);font-weight:700;font-stretch:66%;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fact p{margin:0;text-wrap:pretty}
+.key{margin:16px 0 0;color:var(--dim);font-size:.86em}
+.key i{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--spark);margin-right:.4em}
+.shot{margin:26px 0 0;perspective:1400px}
+.shot img{border-radius:6px;box-shadow:0 30px 60px -28px #000;transform-origin:50% 100%;will-change:transform}
+.mail{display:inline-block;margin:6px 0 10px;font-size:clamp(28px,3.4vw,52px);font-weight:750;font-stretch:62%;line-height:1;text-decoration:none;overflow-wrap:anywhere}
+.next{margin:26px 0 0}
+.next h3{margin:0 0 4px;font-size:1em;font-weight:600}
+.next div{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:2px 18px;align-items:baseline;padding:11px 0;border-top:1px solid var(--rule)}
+.next b{font-size:1.45em;font-weight:700;font-stretch:72%;line-height:1.05}
+.next p{margin:0;text-wrap:pretty}
+.links{display:flex;flex-wrap:wrap;gap:10px 30px;margin:0;padding:0;list-style:none}
+.portrait{display:none;margin:26px 0 0;max-width:300px;aspect-ratio:4/5;overflow:hidden;border-radius:3px}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media (max-width:759px){
+  .next div{grid-template-columns:1fr}
+  .proof-inner{display:block;padding:0}
+  .sculpt{height:38svh;z-index:2;background:var(--mid);border-bottom:1px solid var(--rule)}
+  .station{min-height:auto;display:block;padding:9svh var(--gut) 22svh;max-width:none}
+  .fact{grid-template-columns:1fr}
 }
+html:not(.js-motion) .sculpt,html.no-gl .sculpt{display:none}
+html:not(.js-motion) .proof-inner,html.no-gl .proof-inner{display:block}
+html:not(.js-motion) .station,html.no-gl .station{min-height:auto;padding-top:9vh;padding-bottom:9vh}
+html:not(.js-motion) .station h2{font-size:clamp(34px,9.4vw,120px)}
+html:not(.js-motion) .portrait,html.no-gl .portrait{display:block}
+.foot{margin:0;padding:28px var(--gut) 36px;color:var(--dim);font-size:.8em;background:var(--deep)}
+</style>
+<section class="proof" id="work">
+  <div class="thesis">
+    <h2 class="big">Engineering work should come with a check.</h2>
+    <p class="lede">Code has tests. Math has proofs. A weld, a control loop or a simulation usually has someone’s judgment. Here is a check you can run.</p>
+  </div>
 
-</script>
+  <style>
+  .rig{display:grid;grid-template-columns:minmax(0,21em) minmax(0,1fr);gap:clamp(20px,3.4vw,56px);align-items:stretch;padding:clamp(20px,4vh,44px) var(--gut) 0}
+  .rig h3{margin:0 0 .4em;font-size:clamp(28px,2.7vw,42px);font-weight:720;font-stretch:70%;line-height:1;text-wrap:balance}
+  .rig p{margin:0;text-wrap:pretty}
+  .rig-side{display:flex;flex-direction:column;gap:18px}
+  .tally{display:grid;grid-template-columns:auto auto;justify-content:start;gap:0 34px;padding:14px 0 12px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .tally b{display:block;font-size:clamp(50px,5.2vw,80px);font-weight:750;font-stretch:66%;line-height:.95;font-variant-numeric:tabular-nums;min-width:1.2em}
+  .tally span{font-size:.84em;color:var(--dim)}
+  #ck-say{min-height:4.6em}
+  .ck-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  .rig button{font:inherit;font-size:.92em;line-height:1.2;color:var(--steel);background:none;border:1px solid var(--rule);border-radius:3px;padding:.62em .9em;cursor:pointer}
+  .rig button:hover{border-color:var(--steel)}
+  .rig button:focus-visible{outline:2px solid var(--spark);outline-offset:2px}
+  .rig .go{background:var(--spark);border-color:var(--spark);color:#0F1B45;font-weight:650}
+  .rig .go:hover{background:#FFC667;border-color:#FFC667}
+  .ck-top{display:flex;justify-content:flex-end;align-items:center;gap:14px;margin-bottom:10px;font-size:.88em;color:var(--dim)}
+  .temps{display:flex}
+  .rig .temps button{border-radius:0;margin-left:-1px;padding:.45em .8em}
+  .rig .temps button:first-child{border-radius:3px 0 0 3px;margin-left:0}.rig .temps button:last-child{border-radius:0 3px 3px 0}
+  .rig .temps button[aria-pressed="true"],.rig #ck-rotor[aria-pressed="true"]{background:var(--steel);border-color:var(--steel);color:#0F1B45}
+  .rig-main{min-width:0}
+  .ck-box{position:relative;height:clamp(300px,46svh,480px);touch-action:pan-y}
+  .ck-box svg,.ck-vbox svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+  .ck-grid line{stroke:var(--rule);stroke-width:1}.ck-grid .zero{stroke:var(--dim)}
+  .ck-text text{fill:var(--dim);font-family:var(--font);font-size:13px;font-variant-numeric:tabular-nums}
+  .ck-text .ck-bandlabel{fill:var(--steel)}
+  .ck-note{fill:var(--steel);font-family:var(--font);font-size:13px}
+  .ck-band{fill:rgba(233,237,242,.13)}
+  .ck-dot{fill:var(--steel);stroke:var(--mid);stroke-width:1.5}
+  .ck-dot.bad{fill:var(--mid);stroke:var(--spark);stroke-width:2.25}
+  .ck-dot.hot{stroke:var(--steel);stroke-width:3}
+  .js-motion:not(.no-gl) .ck-dots{opacity:0}
+  #ck-tip{position:absolute;pointer-events:none;max-width:250px;box-sizing:border-box;padding:9px 12px;background:var(--deep);border:1px solid var(--rule);border-radius:3px;font-size:14px;line-height:1.35;z-index:6}
+  #ck-tip b{display:block;font-weight:650}
+  .ck-ctl{margin:14px 0 0;padding-left:36px}
+  .ck-ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:.92em}
+  .ck-ctl output{font-size:1.5em;font-weight:720;font-stretch:72%;color:var(--spark);font-variant-numeric:tabular-nums}
+  .ck-vbox{position:relative;height:112px}
+  .ck-vline{fill:none;stroke:var(--steel);stroke-width:2}.ck-varea{fill:rgba(233,237,242,.08)}
+  .ck-vstem{stroke:var(--spark);stroke-width:2}.ck-vball{fill:var(--spark);stroke:var(--mid);stroke-width:2}
+  .ck-vbox input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none;background:none}
+  .ck-vbox input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:112px}
+  .ck-vbox input::-moz-range-thumb{width:28px;height:112px;border:0;border-radius:0}
+  .ck-vbox:focus-within{outline:2px solid var(--spark);outline-offset:4px}
+  .ck-ends{display:flex;justify-content:space-between;font-size:.76em;color:var(--dim);margin-top:4px}
+  .rig-notes{padding:26px var(--gut) clamp(40px,9vh,110px);color:var(--dim);font-size:.84em}
+  .rig-notes p{margin:0;max-width:62em}
+  .rig-notes summary{cursor:pointer;margin-top:10px;color:var(--steel);width:max-content}
+  .rig-notes summary:focus-visible{outline:2px solid var(--spark);outline-offset:3px}
+  .ck-scroll{max-height:320px;overflow:auto;margin-top:12px;border:1px solid var(--rule);max-width:44em}
+  .ck-scroll table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;color:var(--steel)}
+  .ck-scroll th{position:sticky;top:0;background:var(--deep);text-align:left;font-weight:600}
+  .ck-scroll th,.ck-scroll td{padding:6px 12px;border-bottom:1px solid var(--rule)}
+  .ck-scroll td:not(:first-child),.ck-scroll th:not(:first-child){text-align:right}
+  @media (max-width:899px){
+    .rig{grid-template-columns:1fr;gap:20px}
+    .rig-main{order:2}.rig-side{display:contents}
+    .rig-intro{order:0}.tally{order:1}.rig-main{order:2}#ck-say{order:3;min-height:3.2em}.ck-btns{order:4;margin-top:0}
+    .ck-box{height:clamp(270px,40svh,380px)}
+    .ck-ctl{padding-left:26px}
+  }
+  </style>
+  <div class="rig" id="check">
+    <div class="rig-side">
+      <div class="rig-intro">
+        <h3>Does this simulation pass?</h3>
+        <p>Each dot is a molecule. Its heat capacity was simulated from quantum chemistry, then scored against published data. Drag the scale factor until they pass.</p>
+      </div>
+      <div class="tally">
+        <div><b id="ck-pass">0</b><span>of <i data-ck-n style="font-style:normal"></i> pass</span></div>
+        <div><b id="ck-err">0%</b><span>typical error</span></div>
+      </div>
+      <p id="ck-say" aria-live="polite"></p>
+      <div class="ck-btns">
+        <button type="button" class="go" id="ck-find">Find the best factor</button>
+        <button type="button" id="ck-rotor" aria-pressed="false">Let methanol’s OH spin</button>
+      </div>
+    </div>
+    <div class="rig-main">
+      <div class="ck-top"><span>Heat capacity at</span><div class="temps" role="group" aria-label="Temperature"><button type="button" data-t="0" aria-pressed="false">298 K</button><button type="button" data-t="1" aria-pressed="true">500 K</button><button type="button" data-t="2" aria-pressed="false">1000 K</button>
+        </div></div>
+      <div class="ck-box">
+        <svg id="ck-plot" role="img" aria-label="Error of each simulated heat capacity against its reference value. The same numbers are in the table below."></svg>
+        <div id="ck-tip" hidden><b></b><span></span></div>
+      </div>
+      <div class="ck-ctl">
+        <label for="ck-s"><span>Scale factor on the vibrations</span><output id="ck-sval" for="ck-s">1.000</output></label>
+        <div class="ck-vbox"><svg id="ck-valley" aria-hidden="true"></svg><input type="range" id="ck-s" min="0.9" max="1.04" step="0.001" value="1"></div>
+        <div class="ck-ends"><span>0.90</span><span>The curve is typical error. Lower is better.</span><span>1.04</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="rig-notes">
+    <p>Frequencies: B3LYP/6-31G(d), run in PySCF for this page. Heat capacity: ideal-gas statistical mechanics, computed in your browser as you drag. The OH switch solves methanol’s rotor levels over a 373 cm⁻¹ barrier, and that solver reproduces the measured 9.1 cm⁻¹ tunnelling split. Reference: TRC gas-phase correlations. My group’s benchmark does this for more than 1,400 molecules in Gaussian 16.</p>
+    <details id="ck-table"><summary>Show every number</summary>
+      <div class="ck-scroll" tabindex="0"><table><thead><tr><th>Molecule</th><th>Simulated</th><th>Reference</th><th>Error</th><th>Result</th></tr></thead><tbody id="ck-rows"></tbody></table></div>
+    </details>
+  </div>
+  <div class="proof-inner">
+    <div class="sculpt" id="sculpt" aria-hidden="true"><img class="me" id="me" src="assets/axel-portrait-crop.jpg" width="800" height="1000" alt=""></div>
+    <div class="stations">
+
+      <article class="station"><div class="station-body">
+        <div class="st-head"><h2 data-fit><span data-line>Research</span></h2></div>
+        <p class="role">Prof. Paul Blowers’ computational chemistry group, University of Arizona. Since September 2025.</p>
+        <p class="check"><span>Checked against</span> NIST and TRC reference data.</p>
+        <div class="fact"><b><span data-count="1400">1,400</span>+</b><p>molecules simulated in Gaussian and scored the way you just did it, from 298 to 1500 K.</p></div>
+        <div class="fact"><b>2% to 1%</b><p>median error, after I showed a 0.96 frequency scale factor closes half the gap.</p></div>
+        <div class="fact"><b><span data-count="3">3</span> groups</b><p>write their Gaussian inputs with the tool I built. It pulls the structure, writes the files, and triages failed runs.</p></div>
+        <div class="fact"><b>Root cause</b><p>Hindered-rotor runs kept dying on a degrees-of-freedom error. With Gaussian’s support team I traced it to stale internal coordinates.</p></div>
+        <div class="fact"><b>My own</b><p>project won the department’s undergraduate research award: a model to correct what one scale factor can’t.</p></div>
+        <p class="key">The shape is a cyclic siloxane ring, the molecules I started on. <i></i>Oxygen.</p>
+      </div></article>
+
+      <article class="station"><div class="station-body">
+        <div class="st-head"><h2 data-fit><span data-line>Freeport-McMoRan</span></h2></div>
+        <p class="role">Process Automation Engineering Intern. May to August 2026.</p>
+        <p class="check"><span>Checked against</span> plant historian data, loop by loop.</p>
+        <div class="fact"><b><span data-count="3200">3,200</span></b><p>control loops audited across all 11 sites.</p></div>
+        <div class="fact"><b><span data-count="1000">1,000</span></b><p>of them had been misconfigured for two years. Nobody had caught it.</p></div>
+        <div class="fact"><b>100%</b><p>precision on the pass rule I derived from historian data. Correct loops pass on their own and the rest queue for an engineer.</p></div>
+        <p class="key">Each dot is one control loop, in 11 blocks for 11 sites. The sweep is the audit. <i></i>Misconfigured, placed at random.</p>
+      </div></article>
+
+      <article class="station"><div class="station-body">
+        <div class="st-head"><h2 data-fit><span data-line>Simple Industry</span></h2></div>
+        <p class="role">Product lead. Operations software for manufacturers. Since May 2026.</p>
+        <p class="check"><span>Checked against</span> 4,000 automated tests, then real orders at a real shop.</p>
+        <div class="fact"><b><span data-count="3">3</span> shops</b><p>have it live as pilots. No revenue yet.</p></div>
+        <div class="fact"><b><span data-count="4000">4,000</span></b><p>automated tests gate each release, with tenant-isolation checks. I build by directing AI coding agents: one session plans, subagents build, reviewer agents check every change.</p></div>
+        <div class="fact"><b><span data-count="25">25</span></b><p>modules, about. Production, inventory, purchasing, BOMs, traceability and shipping.</p></div>
+        <p class="key">Left to right: one planner, builders, reviewers, the test gate, three shops.</p>
+        <figure class="shot"><img src="assets/simple-industry-orders.png" width="2047" height="1285" loading="lazy" alt="Simple Industry orders screen, listing open orders with due dates and status"></figure>
+      </div></article>
+
+      <article class="station"><div class="station-body">
+        <div class="st-head"><h2 data-fit><span data-line>Traxda</span></h2></div>
+        <p class="role">Truck suspension shop. Manufacturing technician, then shop foreman. 2023 to 2025.</p>
+        <p class="check"><span>Checked against</span> the part. It held or it broke.</p>
+        <div class="fact"><b><span data-count="16">16</span></b><p>years old when I started programming 7-axis welding robots.</p></div>
+        <div class="fact"><b><span data-count="3">3</span> tries</b><p>at one contract part. 1/4 inch plate was too heavy. 3/16 broke. 1/8 with internal supports held. We found out by cutting steel.</p></div>
+        <div class="fact"><b>10 to 8.5</b><p>minutes of robot cycle time on a contract run. Output went from 5 parts a day by hand to 20.</p></div>
+        <div class="fact"><b><span data-count="18">18</span></b><p>when I became foreman. Every order shipped the day it came in.</p></div>
+        <p class="key">A coil spring. The shop builds lift kits.</p>
+      </div></article>
+
+      <article class="station"><div class="station-body">
+        <div class="st-head"><h2 data-fit><span data-line>63 credits</span></h2></div>
+        <p class="role">University of Arizona, Franke Honors College. B.S. in Chemical Engineering with a math minor.</p>
+        <div class="fact"><b>19, 22, 22</b><p>credits per term, the maximum each time. A standard load is 15.</p></div>
+        <div class="fact"><b>3.95</b><p>GPA through it.</p></div>
+        <div class="fact"><b><span data-count="3">3</span> years</b><p>to the degree. Graduating May 2028.</p></div>
+        <div class="fact"><b>1560</b><p>SAT. National Merit Finalist. BASIS Tucson North, class of 2025.</p></div>
+        <p class="key">Three terms, one block per credit. The dotted line is a standard load. <i></i>Everything above it.</p>
+      </div></article>
+
+      <article class="station" id="contact"><div class="station-body">
+        <div class="st-head"><h2 data-fit><span data-line>Hire me</span></h2></div>
+        <p class="role">Looking for a summer 2027 internship building verifiers for real engineering. I am in Tucson, Arizona, and I will move.</p>
+        <a class="mail" href="mailto:axelpilling@gmail.com">axelpilling@gmail.com</a>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/axel-pilling" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="assets/Axel-Pilling-Resume.pdf">Résumé (PDF)</a></li>
+          <li><a href="https://chee-research.vercel.app" target="_blank" rel="noopener">The research tool</a></li>
+        </ul>
+        <section class="next">
+          <h3>Checks I want to build next</h3>
+          <div><b>My research</b><p>Given a simulated heat capacity: how far off is it, and can a trained model correct it?</p></div>
+          <div><b>Vibecading</b><p>Given a driving simulator frame I prompted into CAD: does it hold under braking, and can it be cut, bent and welded from sheet?</p></div>
+          <div><b>ITAR records</b><p>Given a job in Simple Industry: is every cert, sign-off and material record there, and what is missing?</p></div>
+        </section>
+        <figure class="portrait"><img src="assets/axel-portrait.jpg" width="1000" height="1333" loading="lazy" alt="Axel Pilling standing in front of a window above a city at night"></figure>
+      </div></article>
+
+    </div>
+  </div>
+</section>
+
+</main>
+<p class="foot">Axel Pilling. Tucson, Arizona.</p>
+
+<script src="check-data.js" defer></script>
+<script src="check.js" defer></script>
+<script src="site.js" defer></script>
 </body>
 </html>
